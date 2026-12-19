@@ -55,3 +55,6 @@ Install JDK 21 with Maven 3.9+, run mvn clean package. POM targets Paper API 1.2
 
 ## Limitations
 No promise of 100% detection, automated repair, precise plugin CPU attribution or every-version compatibility. Some startup messages occur before this plugin can attach. Root cause may need examination by the plugin author. Reports can include sensitive log message fragments despite basic best-effort redaction; review before sharing. Not a replacement for a full profiler. No real-player GUI interaction, live Discord endpoint, sustained multi-player stress test or other server builds verified. Folia, proxy and Spigot-only compatibility are not claimed.
+
+## GitHub Actions
+The ZIP includes `.github/workflows/build.yml`. Extract the ZIP and commit its contents (including the hidden `.github` directory) at the repository root next to `pom.xml`. GitHub Actions builds with Java 21 and Maven on push, pull request or manual workflow dispatch. Open **Actions → Build FailDoctor → your successful run → Artifacts → FailDoctor-JAR**. Unzip the downloaded artifact to obtain the JAR. If the repository already contains this source tree, adding the workflow at exactly `.github/workflows/build.yml` is sufficient. The workflow is not a release publisher and needs no write token. GitHub-hosted CI itself has not yet been executed for this package.

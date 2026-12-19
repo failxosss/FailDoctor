@@ -1,0 +1,55 @@
+name: Build FailDoctor
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: faildoctor-build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build with Java 21
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Build plugin
+        run: mvn --batch-mode --no-transfer-progress clean verify
+
+      - name: Verify JAR contents
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          jars=(target/FailDoctor-*.jar)
+          if [[ ${#jars[@]} -ne 1 ]]; then
+            echo "Expected exactly one FailDoctor JAR, found ${#jars[@]}"
+            exit 1
+          fi
+          jar tf "${jars[0]}" > jar-contents.txt
+          grep -Fxq 'plugin.yml' jar-contents.txt
+          grep -Fxq 'config.yml' jar-contents.txt
+          grep -Fxq 'cz/failxos/faildoctor/FailDoctor.class' jar-contents.txt
+
+      - name: Upload compiled JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: FailDoctor-JAR
+          path: target/FailDoctor-*.jar
+          if-no-files-found: error
+          retention-days: 30
