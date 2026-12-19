@@ -1,0 +1,54 @@
+FailDoctor 2.0.0 | 2026-12-19T16:41:01.638750484Z
+Server: 1.21.11-2568-f57bd86 (MC: 1.21.11)
+TPS 100.00 | MSPT 0.38 | Heap 39%
+Heap 472/1200 MiB | JVM CPU 0.9% | Disk free 90.5%
+Log events skipped by overload protection: 0
+Players: 0 | Plugins: 1 | Java: 21.0.13.1
+World world: 0 loaded chunks, 0 entities
+World world_nether: 0 loaded chunks, 0 entities
+World world_the_end: 0 loaded chunks, 0 entities
+Log capture: true
+Main-thread samples: 44 (not CPU share or causal proof)
+Retained issues (including past sessions); heuristic advice is not proof.
+
+WARNING | Server | Performance | count=1 | Measured
+TPS/MSPT
+TPS 15.38 | MSPT 19.27 | Heap 31%
+Use a profiler to find expensive tasks; TPS alone does not identify a plugin.
+First: 2026-12-19T16:39:43.006Z Last: 2026-12-19T16:39:43.006Z
+
+WARNING | SlowProbe | WARN | count=200 | Plugin logger
+No stack trace / c209b891
+Synthetic repeated warning
+Review the message and indicated frame; check the plugin documentation and report reproducible errors to the author.
+First: 2026-12-19T16:39:41.007Z Last: 2026-12-19T16:39:41.032Z
+
+ERROR | SlowProbe | Main-thread stall sample | count=1 | Sample, not causal proof
+SlowProbe.jar//test.doctor.SlowProbe.lambda$onEnable$0(SlowProbe.java:7)
+Tick heartbeat delayed 858 ms; plugin observed on server thread.
+Investigate repeated samples with a profiler (e.g. spark). A sample is not proof of root cause.
+First: 2026-12-19T16:39:38.014Z Last: 2026-12-19T16:39:38.014Z
+
+ERROR | DoctorProbe | Invalid or unreadable YAML | count=2 | File parse check
+config.yml
+InvalidConfigurationException
+Check YAML syntax and file access. Values are not included.
+First: 2026-12-19T16:38:44.806Z Last: 2026-12-19T16:38:50.159Z
+
+ERROR | DoctorProbe | IllegalStateException | count=2 | Plugin logger
+DoctorProbe.jar//test.doctor.Probe.lambda$onEnable$1(Probe.java:6)
+Synthetic failure for diagnostic acceptance test
+Review the message and indicated frame; check the plugin documentation and report reproducible errors to the author.
+First: 2026-12-19T16:38:45.797Z Last: 2026-12-19T16:38:46.796Z
+
+WARNING | DoctorProbe | WARN | count=1 | Plugin logger
+No stack trace / 668a0cb8
+Synthetic warning <script>test</script>
+Review the message and indicated frame; check the plugin documentation and report reproducible errors to the author.
+First: 2026-12-19T16:38:44.797Z Last: 2026-12-19T16:38:44.797Z
+
+ERROR | Unknown | ERROR | count=3 | Unattributed
+No stack trace / ea204416
+No key layers in MapLike[{}]
+Review the message and indicated frame; check the plugin documentation and report reproducible errors to the author.
+First: 2026-12-19T16:38:40.959Z Last: 2026-12-19T16:38:42.302Z

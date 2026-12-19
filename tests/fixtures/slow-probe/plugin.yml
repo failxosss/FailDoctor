@@ -1,0 +1,5 @@
+name: SlowProbe
+version: 1.0
+main: test.doctor.SlowProbe
+api-version: '1.21'
+depend: [FailDoctor]

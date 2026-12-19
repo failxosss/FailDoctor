@@ -1,0 +1,17 @@
+name: FailDoctor
+version: 2.0.0
+main: cz.failxos.faildoctor.FailDoctor
+api-version: '1.21'
+load: STARTUP
+author: Failxos
+description: Live diagnostics and evidence-based plugin error monitoring.
+commands:
+  faildoctor:
+    aliases: [fd]
+    permission: faildoctor.admin
+    description: Server diagnostics
+permissions:
+  faildoctor.admin:
+    default: op
+  faildoctor.alert:
+    default: op

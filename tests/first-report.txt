@@ -1,0 +1,36 @@
+FailDoctor 2.0.0 | 2026-12-19T16:38:52.155181651Z
+Server: 1.21.11-2568-f57bd86 (MC: 1.21.11)
+TPS 20.00 | MSPT 0.92 | Heap 28%
+Heap 340/1200 MiB | JVM CPU 0.5% | Disk free 90.5%
+Log events skipped by overload protection: 0
+Players: 0 | Plugins: 2 | Java: 21.0.13.1
+World world: 0 loaded chunks, 0 entities
+World world_nether: 0 loaded chunks, 0 entities
+World world_the_end: 0 loaded chunks, 0 entities
+Log capture: true
+Main-thread samples: 36 (not CPU share or causal proof)
+Retained issues (including past sessions); heuristic advice is not proof.
+
+ERROR | DoctorProbe | Invalid or unreadable YAML | count=2 | File parse check
+config.yml
+InvalidConfigurationException
+Check YAML syntax and file access. Values are not included.
+First: 2026-12-19T16:38:44.806380238Z Last: 2026-12-19T16:38:50.159157727Z
+
+ERROR | DoctorProbe | IllegalStateException | count=2 | Plugin logger
+DoctorProbe.jar//test.doctor.Probe.lambda$onEnable$1(Probe.java:6)
+Synthetic failure for diagnostic acceptance test
+Review the message and indicated frame; check the plugin documentation and report reproducible errors to the author.
+First: 2026-12-19T16:38:45.797075509Z Last: 2026-12-19T16:38:46.796516831Z
+
+WARNING | DoctorProbe | WARN | count=1 | Plugin logger
+No stack trace / 668a0cb8
+Synthetic warning <script>test</script>
+Review the message and indicated frame; check the plugin documentation and report reproducible errors to the author.
+First: 2026-12-19T16:38:44.797930281Z Last: 2026-12-19T16:38:44.797930281Z
+
+ERROR | Unknown | ERROR | count=3 | Unattributed
+No stack trace / ea204416
+No key layers in MapLike[{}]
+Review the message and indicated frame; check the plugin documentation and report reproducible errors to the author.
+First: 2026-12-19T16:38:40.959844583Z Last: 2026-12-19T16:38:42.302584623Z

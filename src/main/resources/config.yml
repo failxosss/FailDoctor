@@ -1,0 +1,33 @@
+# en or cs
+language: en
+monitor:
+  interval-seconds: 10
+  low-tps: 18.0
+  high-mspt: 50.0
+  heap-percent: 90
+  disk-free-percent: 10
+  stall-sample-ms: 750
+  chunk-warning: 1500
+  max-issues: 200
+  alert-cooldown-seconds: 120
+alerts:
+  in-game: true
+  discord:
+    enabled: false
+    # Only official HTTPS Discord webhook URLs; no full stack traces are sent.
+    webhook: ''
+# The dashboard is local-only and disabled by default.
+dashboard:
+  enabled: false
+  port: 8765
+history:
+  save-seconds: 30
+  retention-days: 30
+reports:
+  automatic-minutes: 60
+  max-files: 30
+scan:
+  automatic-minutes: 15
+profiling:
+  enabled: true
+  sample-ms: 250
